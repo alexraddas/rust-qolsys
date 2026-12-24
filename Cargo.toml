@@ -1,0 +1,24 @@
+[package]
+name = "rust-qolsys"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "HomeControl driver `qolsys`: Qolsys IQ alarm panels over their local TLS control interface (pinned certificate)."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/alexraddas/rust-qolsys"
+publish = false
+
+[lib]
+name = "qolsys"
+
+[dependencies]
+hc-driver-sdk = { git = "https://github.com/alexraddas/rust-driver-sdk", tag = "v0.1.0" }
+anyhow = "1.0.105"
+async-trait = "0.1.92"
+indexmap = "2.14.2"
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "io-util", "net", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "io-util", "net", "time", "sync", "test-util"] }
